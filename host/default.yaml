@@ -711,7 +711,7 @@ spec:
         outcomes:
           - warn:
               when: "count < 4"
-              message: At least 4 CPU cores are recommended for kURL https://kurl.sh/docs/install-with-kurl/system-requirements
+              message: At least 4 CPU cores are recommended for kURL.
           - pass:
               message: This server has at least 4 CPU cores
     - memory:
@@ -719,7 +719,7 @@ spec:
         outcomes:
           - warn:
               when: "< 8G"
-              message: At least 8G of memory is recommended for kURL https://kurl.sh/docs/install-with-kurl/system-requirements
+              message: At least 8G of memory is recommended for kURL.
           - pass:
               message: The system has at least 8G of memory
     - time:
