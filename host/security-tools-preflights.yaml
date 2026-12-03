@@ -28,7 +28,7 @@ spec:
         outcomes:
           - warn:
               when: "true"
-              message: "Antivirus or network security tools detected. These tools can interfere with kubernetes operation. Check 'host-collectors/run-host/ps-detect-antivirus-and-security-tools.txt' in the preflight archive for the list of detected tools. Ensure the tools are either disabled or configured to not interfere with kubernetes operation."
+              message: "Antivirus or endpoint security tools are running. They can block or remove files, processes and firewall rules that Kubernetes needs. Work with your security team to configure these tools to allow what Kubernetes needs. Check 'host-collectors/run-host/ps-detect-antivirus-and-security-tools.txt' in the preflight archive for the list of detected tools."
           - pass:
               when: "false"
               message: "No Antivirus or Network Security tools detected."
@@ -38,6 +38,6 @@ spec:
         outcomes:
           - warn:
               when: '{{ .IsInstalled }}'
-              message: Package {{ .Name }} is installed. This tool can interfere with kubernetes operation. Ensure the tool is either disabled or configured to not interfere with kubernetes operation.
+              message: Package {{ .Name }} is installed. If this security tool is active on this host, it can interfere with Kubernetes. Work with your security team to confirm its policy allows what Kubernetes needs.
           - pass:
               message: Package {{ .Name }} is not installed
